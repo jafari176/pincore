@@ -1,20 +1,20 @@
 <!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
+This file is used to generate your project datasheet.
 -->
 
 ## How it works
 
-Explain how your project works
+PinCore is a reprogrammable protocol-emulator I/O processor: serial protocols (UART, SPI, I2C, ...)
+run as small programs on pin engines instead of fixed hardware blocks.
+
+**Current state (milestone M0):** the design is a placeholder free-running 8-bit counter on
+`uo_out[7:0]`, used to prove the Tiny Tapeout IHP flow end to end. All `uio` pins are inputs.
 
 ## How to test
 
-Explain how to use your project
+Hold `rst_n` low for a few clock cycles, then release it. `uo_out` counts up by one on every
+rising edge of `clk` and wraps from 255 to 0.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+None for M0.
