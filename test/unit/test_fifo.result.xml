@@ -1,0 +1,8 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1796320639" />
+    <testcase name="fill_drain_and_flags" classname="unit_fifo" file="/home/hussn/pincore/test/unit/unit_fifo.py" lineno="38" time="0.0032660961151123047" sim_time_ns="390.0" ratio_time="119408.61084750712" />
+    <testcase name="clear_flushes" classname="unit_fifo" file="/home/hussn/pincore/test/unit/unit_fifo.py" lineno="70" time="0.0007646083831787109" sim_time_ns="110.0" ratio_time="143864.49641409417" />
+    <testcase name="random_against_model" classname="unit_fifo" file="/home/hussn/pincore/test/unit/unit_fifo.py" lineno="80" time="0.1700143814086914" sim_time_ns="24030.0" ratio_time="141340.98422082985" />
+  </testsuite>
+</testsuites>

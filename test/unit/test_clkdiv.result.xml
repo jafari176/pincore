@@ -1,0 +1,8 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1796320640" />
+    <testcase name="integer_divides" classname="unit_clkdiv" file="/home/hussn/pincore/test/unit/unit_clkdiv.py" lineno="39" time="0.11327743530273438" sim_time_ns="25000.0" ratio_time="220697.08705169222" />
+    <testcase name="fractional_average_is_exact" classname="unit_clkdiv" file="/home/hussn/pincore/test/unit/unit_clkdiv.py" lineno="47" time="1.5284929275512695" sim_time_ns="338160.0" ratio_time="221237.53005632226" />
+    <testcase name="zero_means_65536" classname="unit_clkdiv" file="/home/hussn/pincore/test/unit/unit_clkdiv.py" lineno="57" time="5.939800024032593" sim_time_ns="1310820.0" ratio_time="220684.19722825458" />
+  </testsuite>
+</testsuites>
