@@ -27,3 +27,50 @@ Each entry: date, decision, alternatives considered, why. Newest last.
   `tiles: "8x4"` and `clock_hz: 50000000` already set to the final values.
 - **Why:** it proves the whole flow (GDS, precheck, gate-level test) with the real top-module name and
   tile size before any PinCore RTL exists, so later failures can be blamed on the design and not the setup.
+
+## D4 (2026-12-03): Implement the draft ISA (v0) before the M1 freeze
+
+- **Decision:** write all core RTL now against the CLAUDE.md §6 draft, label it "draft v0"
+  (`VERSION` register = 0x01), and review it in M1 instead of designing on paper first.
+- **Alternatives:** freeze the ISA on paper in M1, then write RTL in M2 (the original plan).
+- **Why:** Ali needed working, tested RTL to show his professor on 4 Dec. Writing it first also gives M1
+  real data (area, timing, which instructions the protocols actually used) to decide with.
+  Every choice below is open for change in M1.
+
+## D5 (2026-12-03): Two engines, 32 × 16 instruction memory, 4 × 32 FIFOs
+
+- **Why:** two engines are enough for controller + target or TX + RX at once (concurrency is a judging
+  point). 32 instructions hold every program written so far (largest: 28, the self-check). 4-deep FIFOs
+  let the host stay ahead of a UART without large area. All memories are flip-flops (CLAUDE.md §5.4).
+- **Revisit:** 4 engines only if the GDS area report leaves room.
+
+## D6 (2026-12-03): One 3-bit "location" code for IN, OUT, MOV and SET
+
+- **Decision:** PINS, X, Y, NULL, PINDIRS, PC, ISR, OSR share codes 0–7 in every instruction.
+- **Why:** one table to learn and decode instead of four; the decoder reuses one `read_loc` function.
+
+## D7 (2026-12-03): 16-entry engine pin space with a PIN_OWNER register
+
+- **Decision:** engine pins 0–7 = `uio` (bidirectional), 8–13 = `uo_out[2..7]` (output),
+  8–12 = `ui_in[3..7]` (input). Each output pin is driven by the engine its PIN_OWNER bit selects.
+- **Alternatives:** fixed pins per engine; OR-ing both engines' outputs.
+- **Why:** any program can use any pin, and two engines never fight over a pin. Cost: input pin *n* and
+  output pin *n* are different pads for n = 8–13; this is documented in `project.v` and `docs/architecture.md`.
+
+## D8 (2026-12-03): Host SPI is oversampled in the system clock domain
+
+- **Decision:** synchronise SCK/CS_n/MOSI with `pc_sync` and detect SCK edges with `clk`.
+- **Alternatives:** clock the SPI shift register directly with SCK (a second clock domain).
+- **Why:** keeps the whole chip in one clock domain (CLAUDE.md §5.1), so no clock-domain-crossing logic and
+  simpler timing sign-off. Cost: SCK must be ≤ clk/8 (about 6 MHz at 50 MHz), plenty for loading programs.
+
+## D9 (2026-12-03): Small behaviour rules chosen to keep programs predictable
+
+- IRQ flags: if a set and a clear land in the same cycle, **the set wins**, so no event is lost.
+- `WAIT 1 IRQ n` clears flag n when it completes: one event wakes one waiter.
+- Side-set is driven even while an instruction stalls, and wins over OUT/SET/MOV to the same pin
+  (needed so SPI's clock is defined during a stalled PULL).
+- Non-blocking `PULL` on an empty FIFO copies X into OSR; non-blocking `PUSH` on a full FIFO does nothing.
+- Instruction memory has no reset (saves about 1,000 reset gates); engines are disabled after reset, so
+  unloaded memory is never executed.
+- Opcodes 10–15 execute as NOP and are reserved for the M6 assist instructions.

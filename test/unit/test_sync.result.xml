@@ -1,6 +1,0 @@
-<testsuites name="results">
-  <testsuite name="all" package="all">
-    <property name="random_seed" value="1796320639" />
-    <testcase name="reset_value_and_latency" classname="unit_sync" file="/home/hussn/pincore/test/unit/unit_sync.py" lineno="9" time="0.0020422935485839844" sim_time_ns="120.0" ratio_time="58757.46906374037" />
-  </testsuite>
-</testsuites>

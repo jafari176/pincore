@@ -7,11 +7,28 @@ setting pins, reading pins, shifting bits and exact cycle waits. Serial protocol
 **programs loaded at runtime**, not fixed hardware blocks. Target: IHP SG13CMOS5L (130 nm) via Tiny Tapeout,
 8x4 tiles, 50 MHz.
 
-**Status: milestone M0.** The design is a placeholder 8-bit counter that proves the open-source flow
-(synthesis → P&R → GDS → precheck → gate-level test) works end to end.
+**Status: RTL draft v0 (December 2026).** Two pin engines, host SPI interface and register file are
+implemented and pass 8 system tests and 5 unit tests: UART TX (115200 and 1 Mbaud), UART RX, SPI controller
+mode 0, two engines signalling through IRQ flags, and reprogramming one engine from UART to SPI. The ISA is a
+draft that milestone M1 reviews and freezes.
 
-- [Datasheet page](docs/info.md) · [Design decisions](docs/decisions.md) · [AI usage disclosure](docs/ai_usage.md)
-- Development environment setup: [`scripts/setup_wsl.sh`](scripts/setup_wsl.sh)
+![UART TX waveform](docs/img/wave_uart_tx.png)
+
+- Design: [architecture](docs/architecture.md) · [ISA](docs/isa.md) · [host protocol](docs/host_protocol.md) ·
+  [decisions](docs/decisions.md)
+- Results: [verification](docs/verification.md) · [PPA](docs/ppa.md) · [AI usage disclosure](docs/ai_usage.md)
+- Datasheet page: [docs/info.md](docs/info.md)
+
+### Run it
+
+```bash
+scripts/setup_wsl.sh                         # once: toolchain in WSL Ubuntu 24.04 (pinned versions)
+source ~/venvs/pincore/bin/activate
+verilator --lint-only -Wall -Isrc src/*.v --top-module tt_um_jafari176_pincore
+(cd test/unit && python -m pytest -v)        # unit tests
+(cd test && make)                            # system tests; waveform in test/tb.fst
+scripts/capture_waves.sh                     # per-test waveforms + docs/img/wave_*.png
+```
 
 Licences: sources Apache-2.0 (see [LICENSE](LICENSE)); documentation CC-BY-4.0.
 

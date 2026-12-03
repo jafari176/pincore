@@ -232,6 +232,8 @@ Start from the Tiny Tapeout IHP Verilog template, then add the directories marke
 │   ├── pc_host_spi.v        (add)
 │   ├── pc_regs.v            (add)
 │   ├── pc_engine.v          (add)
+│   ├── pc_engine_slice.v    (added Dec 2026) engine + clkdiv + imem + TX/RX FIFO wrapper
+│   ├── pc_defs.vh           (added Dec 2026) every encoding; mirrored by sw/pcasm/isa.py
 │   ├── pc_imem.v            (add)
 │   ├── pc_fifo.v            (add)
 │   ├── pc_clkdiv.v          (add)
@@ -245,8 +247,10 @@ Start from the Tiny Tapeout IHP Verilog template, then add the directories marke
 ├── test/
 │   ├── Makefile             ← template cocotb Makefile (supports GATES=yes)
 │   ├── tb.v                 ← template testbench wrapper
-│   ├── test_*.py            cocotb tests
-│   └── models/              Python protocol models: UART RX/TX, SPI target, I2C target
+│   ├── test.py              system tests through the pins (also the GL test)
+│   ├── pincore_tb.py        host SPI driver, UART/SPI target models, programs (models/ split later)
+│   └── unit/                pytest + cocotb runner unit tests per leaf block, ISA sync check
+├── scripts/                 setup_wsl.sh, capture_waves.sh, plot_waves.py (waveform PNGs)
 └── formal/                  (optional) SymbiYosys properties
 ```
 

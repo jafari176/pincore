@@ -1,6 +1,0 @@
-<testsuites name="results">
-  <testsuite name="all" package="all">
-    <property name="random_seed" value="1796320648" />
-    <testcase name="write_then_read_all" classname="unit_imem" file="/home/hussn/pincore/test/unit/unit_imem.py" lineno="11" time="0.007039785385131836" sim_time_ns="714.0" ratio_time="101423.54644901276" />
-  </testsuite>
-</testsuites>
