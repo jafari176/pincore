@@ -12,6 +12,8 @@ implemented and pass 8 system tests and 5 unit tests: UART TX (115200 and 1 Mbau
 mode 0, two engines signalling through IRQ flags, and reprogramming one engine from UART to SPI. The ISA is a
 draft that milestone M1 reviews and freezes.
 
+![PinCore block diagram](docs/img/diag_top.png)
+
 ![UART TX waveform](docs/img/wave_uart_tx.png)
 
 - Design: [architecture](docs/architecture.md) · [ISA](docs/isa.md) · [host protocol](docs/host_protocol.md) ·

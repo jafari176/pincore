@@ -36,6 +36,8 @@ counts down a pending delay, or issues the instruction at PC.
 
 ## Instruction word
 
+![Instruction word and operand fields](img/diag_instr.png)
+
 ```
  15    12 11      8 7               0
 +--------+---------+-----------------+

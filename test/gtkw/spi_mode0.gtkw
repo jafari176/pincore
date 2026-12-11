@@ -1,0 +1,33 @@
+[*]
+[*] PinCore SPI demo view: engine 0 as SPI controller (mode 0), sends 0xA5, receives 0x5A.
+[*] Open with:  gtkwave test/waves/test_spi_controller_mode0.fst test/gtkw/spi_mode0.gtkw
+[*]
+[timestart] 84400000
+[size] 1400 760
+[pos] 0 0
+*-19.350000 84560000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 150
+[signals_width] 300
+[sst_expanded] 0
+@200
+-SPI pins (what a logic analyser would see)
+@28
++{CS_n   uo_out[5]} (2)tb.user_project.uo_out[7:0]
++{SCK    uo_out[3]  (side-set)} (4)tb.user_project.uo_out[7:0]
++{MOSI   uo_out[4]  -> A5} (3)tb.user_project.uo_out[7:0]
++{MISO   ui_in[3]   -> 5A} (4)tb.user_project.ui_in[7:0]
+@200
+-Inside engine 0
+@24
++{PC (program counter)} tb.user_project.u_e0.u_engine.pc_q[4:0]
+@22
++{instruction} tb.user_project.u_e0.instr[15:0]
+@24
++{X (bits left)} tb.user_project.u_e0.u_engine.x_q[31:0]
+@22
++{OSR (data to send)} tb.user_project.u_e0.u_engine.osr_q[31:0]
++{ISR (data received)} tb.user_project.u_e0.u_engine.isr_q[31:0]
+@28
++{tick} tb.user_project.u_e0.u_div.tick
+[pattern_trace] 1
+[pattern_trace] 0

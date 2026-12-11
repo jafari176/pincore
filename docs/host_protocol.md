@@ -19,6 +19,8 @@ The chip samples SCK with its own clock after a 2-flop synchroniser, so each SCK
 
 ## Transactions
 
+![Host SPI command state machine](img/diag_host_fsm.png)
+
 A transaction is: CS_n low, **command byte**, **argument byte**, data bytes, CS_n high. Raising CS_n
 always resets the interface, so a broken transaction cannot leave it in a bad state.
 

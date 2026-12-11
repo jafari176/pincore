@@ -40,7 +40,8 @@
 | `test_two_engines_irq` | Engine 0 raises IRQ 0 and 7; engine 1 wakes on IRQ 0 and toggles a pin; host IRQ pad follows IRQ 7 and clears on W1C | pass |
 | `test_reprogram_uart_then_spi` | The same engine runs UART, is stopped, reloaded over SPI, and runs SPI | pass |
 
-Total: **8/8 system, 5/5 unit**. Gate-level result: see the `gl_test` job of the CI run (recorded in `docs/ppa.md`).
+Total: **8/8 system, 5/5 unit**. Gate-level: **8/8 system tests pass** on the routed netlist (`gl_test` job,
+commit `25e88fd`; timing and area in `docs/ppa.md`).
 
 ## Waveforms
 
