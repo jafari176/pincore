@@ -2,6 +2,8 @@
 
 > Status at RTL draft v0 (2026-12-03). Results below were produced locally with Icarus Verilog 12.0,
 > cocotb 2.0.1, Verilator 5.055; CI runs the same tests on every push.
+> Re-run 2026-12-11 on Ubuntu 26.04 with Icarus Verilog 12.0, cocotb 2.1.0 (the new template pin, D10),
+> Verilator 5.032: identical results.
 
 ## Strategy
 

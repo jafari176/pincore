@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
-# PinCore toolchain setup for WSL2 Ubuntu 24.04.
+# PinCore toolchain setup for WSL2 Ubuntu 24.04 (cocotb 2.1.0 also runs on 26.04 / Python 3.14).
 # Installs: build tools, OSS CAD Suite (pinned), Python venv with cocotb/pytest
 # (same pins as the Tiny Tapeout IHP template), KLayout.
 # Safe to re-run: skips steps that are already done.
@@ -12,7 +12,7 @@ OSS_FILE="oss-cad-suite-linux-x64-${OSS_DATE//-/}.tgz"
 OSS_URL="https://github.com/YosysHQ/oss-cad-suite-build/releases/download/${OSS_DATE}/${OSS_FILE}"
 TOOLS="$HOME/tools"
 VENV="$HOME/venvs/pincore"
-COCOTB_VER="2.0.1"
+COCOTB_VER="2.1.0"                         # = test/requirements.txt (Tiny Tapeout template pin, D10)
 PYTEST_VER="8.4.2"
 
 echo "==> [1/4] apt packages (needs your sudo password)"

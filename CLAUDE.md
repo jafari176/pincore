@@ -261,7 +261,7 @@ Start from the Tiny Tapeout IHP Verilog template, then add the directories marke
 **Environment:** Windows 11 + **WSL2 Ubuntu 24.04** (distro image on D:, repo at `~/pincore`), VS Code with the WSL extension. Set up with `scripts/setup_wsl.sh`, which pins versions and logs them to `~/pincore-toolchain-versions.txt`:
 - **OSS CAD Suite 2026-11-27** in `~/tools/oss-cad-suite` (appended to `PATH`): Yosys, Verilator, GTKWave, SymbiYosys.
 - **Icarus Verilog 12.0 from apt**, *not* the suite's copy. The suite's `vvp` forces its own Python 3.11, which breaks cocotb in our venv (`No module named 'pygpi'`). Tiny Tapeout CI uses apt iverilog too. See `docs/decisions.md` D2.
-- Python venv `~/venvs/pincore` (Python 3.12): `cocotb==2.0.1`, `pytest==8.4.2` (same pins as `test/requirements.txt`).
+- Python venv `~/venvs/pincore` (Python 3.12, or 3.14 on Ubuntu 26.04): `cocotb==2.1.0`, `pytest==8.4.2` (same pins as `test/requirements.txt`, which follows the Tiny Tapeout template; see `docs/decisions.md` D10).
 - **KLayout** 0.28 (apt) for viewing GDS.
 
 The full ASIC flow runs in **GitHub Actions** via the Tiny Tapeout template. The IIC-OSIC-TOOLS Docker image (about 20 GB) is **not** used: the disk is too small.

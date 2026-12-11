@@ -74,3 +74,18 @@ Each entry: date, decision, alternatives considered, why. Newest last.
 - Instruction memory has no reset (saves about 1,000 reset gates); engines are disabled after reset, so
   unloaded memory is never executed.
 - Opcodes 10–15 execute as NOP and are reserved for the M6 assist instructions.
+
+## D10 (2026-12-11): Sync CI and tooling with the Tiny Tapeout template (`3b87b05`)
+
+- **Decision:** take the template's 3 Dec 2026 update ("update CI and tooling for ttihp27a"): GitHub runners
+  `ubuntu-26.04`, `actions/checkout@v7`, `actions/setup-python@v7`, `test-summary@v2.6`, **cocotb 2.1.0**,
+  LibreLane `3.1.0.dev8` in the dev container, and the PDK named in the docs workflow. Our own `unit.yaml`
+  follows the same runner and action versions. Our edits to `test/tb.v` and `test/Makefile` (top module,
+  source list) are kept.
+- **Alternatives:** stay on the versions copied from the template in November.
+- **Why:** the hardening flow itself does not change (`tt-gds-action@ttihp27a`, same tag), so GDS results stay
+  comparable. Following the template keeps our CI on versions Tiny Tapeout supports and tests. cocotb 2.1.0
+  also installs on Python 3.14 (Ubuntu 26.04), where 2.0.1 fails to build, so local runs and CI use the same
+  version (reproducibility, SMACD). Checked before the change: lint clean, 5/5 unit and 8/8 system tests pass
+  on cocotb 2.1.0.
+- **Supersedes** the cocotb version in D2; the apt-Icarus part of D2 still holds.
